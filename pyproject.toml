@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-harness"
+version = "0.1.0"
+description = "A small, tested harness for long-running LLM agents: loop budgets, guardrails, sandboxed tools, parallel sub-agents and traces."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "No Employee Co" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=9.2.0", "ruff>=0.17.6"]
+
+[project.scripts]
+agent-harness = "agent_harness.cli:main"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
